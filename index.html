@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malatang Master</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="app">
+
+  <!-- START SCREEN -->
+  <section id="startScreen" class="screen active">
+    <div class="start-art">
+      <div class="steam steam-one"></div>
+      <div class="steam steam-two"></div>
+      <div class="hero-bowl"><span>麻辣烫</span></div>
+    </div>
+
+    <p class="eyebrow">YOUR LITTLE MALATANG SHOP</p>
+    <h1>Malatang <span>Master</span></h1>
+    <p class="intro">
+      Build the perfect bowl. Make your customers happy. Become a master chef!
+    </p>
+
+    <button id="startButton" class="primary-button">Start Cooking</button>
+    <button id="howButton" class="secondary-button">How to Play</button>
+  </section>
+
+  <!-- HOW TO PLAY SCREEN -->
+  <section id="howScreen" class="screen">
+    <p class="eyebrow">THE CHEF'S GUIDE</p>
+    <h2>How to Play</h2>
+
+    <div class="instruction-list">
+      <article>
+        <b>01</b>
+        <div>
+          <h3>Choose ingredients</h3>
+          <p>Add broth, meat, seafood, vegetables, noodles and sauces.</p>
+        </div>
+      </article>
+
+      <article>
+        <b>02</b>
+        <div>
+          <h3>Hit your spending target</h3>
+          <p>Each round has a random target between 1,000 and 2,000 coins. Get close without going over.</p>
+        </div>
+      </article>
+
+      <article>
+        <b>03</b>
+        <div>
+          <h3>Please your customer</h3>
+          <p>Read their likes, dislikes and special request. Your choices affect your score.</p>
+        </div>
+      </article>
+
+      <article>
+        <b>04</b>
+        <div>
+          <h3>Earn and use perks</h3>
+          <p>Score 8 or higher to choose one of three perks. Save it for a future round.</p>
+        </div>
+      </article>
+    </div>
+
+    <button id="backButton" class="secondary-button">Back</button>
+    <button id="howStartButton" class="primary-button">Let's Cook</button>
+  </section>
+
+  <!-- MAIN GAME SCREEN -->
+  <section id="gameScreen" class="screen game-screen">
+
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">MALATANG MASTER</span>
+        <h2>Build Your Bowl</h2>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          id="soundToggle"
+          class="sound-toggle"
+          type="button"
+          aria-pressed="true"
+          title="Mute sound"
+        >Sound: ON</button>
+
+        <div class="round-pill">
+          ROUND <b id="roundNumber">1</b>
+        </div>
+      </div>
+    </header>
+
+    <!-- GAME STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <small>SPENDING TARGET</small>
+        <strong id="targetAmount">1,500</strong>
+        <small>coins</small>
+      </div>
+
+      <div class="stat-card">
+        <small>YOUR SPENDING</small>
+        <strong id="budget">0</strong>
+        <small>coins spent</small>
+      </div>
+
+      <div class="stat-card timer-stat" id="timerCard">
+        <small>TIME LEFT</small>
+        <strong id="timer">1:30</strong>
+        <small>to build your bowl</small>
+      </div>
+    </div>
+
+    <!-- SPENDING PROGRESS -->
+    <div class="challenge-line">
+      <div class="challenge-label">
+        <span>Target progress</span>
+        <b id="spendingProgressText">0 / 1,500 coins</b>
+      </div>
+
+      <div class="progress-track">
+        <div id="spendingProgress" class="progress-fill"></div>
+      </div>
+
+      <p id="challengeHint">
+        Get close to the target without going over!
+      </p>
+    </div>
+
+    <!-- CUSTOMER CARD -->
+    <section class="customer-card">
+
+      <div id="customerPortrait" class="customer-portrait">M</div>
+
+      <div class="customer-info">
+
+        <div class="customer-heading">
+          <div>
+            <small>YOUR CUSTOMER</small>
+            <h3 id="customerName">Morgan</h3>
+          </div>
+
+          <span id="customerPersonality" class="personality-tag">
+            Noodle lover
+          </span>
+        </div>
+
+        <!-- CUSTOMER INTRODUCTION -->
+        <p id="customerMessage" class="customer-intro"></p>
+
+        <!-- NEW: LIVE CUSTOMER REACTIONS -->
+        <div
+          id="customerReaction"
+          class="customer-reaction mood-neutral"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span id="customerMood" class="customer-mood">
+            🙂 Thinking
+          </span>
+
+          <p id="customerDialogue">
+            Let's see what you make for me!
+          </p>
+        </div>
+
+        <!-- CUSTOMER PREFERENCES -->
+        <div class="customer-preferences">
+          <span class="likes">
+            <b>Likes:</b>
+            <span id="customerLikes"></span>
+          </span>
+
+          <span class="dislikes">
+            <b>Dislikes:</b>
+            <span id="customerDislikes"></span>
+          </span>
+        </div>
+
+        <p class="customer-wants">
+          <b>Special request:</b>
+          <span id="customerWants"></span>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- PERK INVENTORY -->
+    <section class="perk-toolbar">
+      <div class="perk-heading">
+        <b>Your perk inventory</b>
+        <span id="perkInventory">No perks yet</span>
+      </div>
+
+      <div id="perkButtons" class="perk-buttons"></div>
+    </section>
+
+    <!-- SHOP AND BOWL -->
+    <div class="game-layout">
+
+      <!-- INGREDIENT SHOP -->
+      <section class="shop-panel panel">
+        <div class="panel-heading">
+          <div>
+            <small>FRESH INGREDIENTS</small>
+            <h3>Ingredient Shop</h3>
+          </div>
+
+          <span id="ingredientCount">0 added</span>
+        </div>
+
+        <nav id="shopCategories" class="category-tabs"></nav>
+
+        <div id="shop" class="ingredient-grid"></div>
+      </section>
+
+      <!-- MALATANG BOWL -->
+      <aside class="bowl-panel panel">
+
+        <div class="panel-heading">
+          <div>
+            <small>YOUR CREATION</small>
+            <h3>Your Malatang</h3>
+          </div>
+
+          <span id="bowlCount">0 items</span>
+        </div>
+
+        <div class="bowl-scene">
+          <div class="bowl-steam"></div>
+
+          <div class="bowl-visual">
+            <div id="bowlToppings" class="bowl-toppings"></div>
+          </div>
+        </div>
+
+        <div class="bowl-summary">
+          <div>
+            <span>Total weight</span>
+            <b id="totalWeight">0 g</b>
+          </div>
+
+          <div>
+            <span>Total cost</span>
+            <b id="bowlCost">0 coins</b>
+          </div>
+        </div>
+
+        <div class="basket-heading">
+          <b>Ingredients in bowl</b>
+          <span id="basketCount">0</span>
+        </div>
+
+        <div id="basket" class="basket">
+          <p class="empty-basket">
+            Your bowl is empty. Add something delicious!
+          </p>
+        </div>
+
+        <button
+          id="serveButton"
+          class="primary-button serve-button"
+          disabled
+        >Cook &amp; Serve</button>
+
+      </aside>
+    </div>
+  </section>
+
+  <!-- COOKING SCREEN -->
+  <section id="cookingScreen" class="screen cooking-screen">
+
+    <div class="cooking-topline">
+      <p class="eyebrow">IN THE KITCHEN</p>
+
+      <button
+        id="cookingSoundToggle"
+        class="sound-toggle"
+        type="button"
+        aria-pressed="true"
+        title="Mute sound"
+      >Sound: ON</button>
+    </div>
+
+    <h2>Cooking your malatang...</h2>
+    <p id="cookingMessage">The chef is preparing your bowl!</p>
+
+    <div class="kitchen-scene">
+      <div class="kitchen-window">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="kitchen-shelf"></div>
+
+      <div class="cooking-pot">
+        <div class="pot-steam steam-one"></div>
+        <div class="pot-steam steam-two"></div>
+
+        <div class="pot-liquid">
+          <i class="pot-bubble bubble-one"></i>
+          <i class="pot-bubble bubble-two"></i>
+          <i class="pot-bubble bubble-three"></i>
+        </div>
+      </div>
+
+      <div class="kitchen-counter"></div>
+      <div class="chef-hat">CHEF</div>
+
+      <div class="kitchen-ingredient ingredient-one">🥬</div>
+      <div class="kitchen-ingredient ingredient-two">🍜</div>
+      <div class="kitchen-ingredient ingredient-three">🍤</div>
+    </div>
+
+    <div class="cook-progress-track">
+      <div id="cookProgress" class="cook-progress"></div>
+    </div>
+
+    <p id="cookPercent" class="cook-percent">0%</p>
+    <p class="cooking-tip">
+      A little patience makes a delicious bowl.
+    </p>
+
+  </section>
+
+  <!-- FINISH SCREEN -->
+  <section id="finishScreen" class="screen finish-screen">
+
+    <div id="finishStamp" class="finish-stamp">SERVED!</div>
+
+    <p class="eyebrow">ROUND RESULTS</p>
+    <h2 id="finishTitle">Great cooking!</h2>
+
+    <p id="finishMessage"></p>
+    <p id="finishCustomer" class="finish-customer"></p>
+
+    <!-- NEW: FINAL CUSTOMER REACTION -->
+    <div
+      id="finishReaction"
+      class="finish-reaction mood-neutral"
+      aria-live="polite"
+    >
+      <span id="finishReactionMood" class="customer-mood">
+        🙂 Customer reaction
+      </span>
+
+      <p id="finishReactionText">
+        Thanks for cooking for me!
+      </p>
+    </div>
+
+    <!-- SCORE -->
+    <div class="score-card">
+      <small>YOUR CUSTOMER SCORE</small>
+      <strong id="finalScore">0/10</strong>
+      <div id="scoreBreakdown" class="score-breakdown"></div>
+    </div>
+
+    <!-- REWARD -->
+    <div class="perk-reward">
+      <small>ROUND REWARD</small>
+      <h3 id="perkTitle">Keep improving!</h3>
+      <p id="perkDescription"></p>
+    </div>
+
+    <button id="nextButton" class="primary-button">
+      Next Round
+    </button>
+
+    <button id="homeButton" class="secondary-button">
+      Back to Home
+    </button>
+
+  </section>
+
+  <!-- PERK SELECTION SCREEN -->
+  <section id="perkScreen" class="screen perk-screen">
+
+    <p class="eyebrow">EXCELLENT COOKING</p>
+    <h2>Choose your reward!</h2>
+
+    <p>
+      Pick one perk to add to your inventory.
+      You can save it for a future round.
+    </p>
+
+    <div id="perkChoices" class="perk-choices"></div>
+
+  </section>
+
+</main>
+</body>
+</html>
